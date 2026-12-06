@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unvisited</title>
+<meta name="description" content="One random galaxy at a time from the Sloan Digital Sky Survey, in Legacy Surveys imaging.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Ccircle cx='8' cy='8' r='2.2' fill='%23ebe6da'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="sky" aria-label="Telescope image of the sky around the current object">
+  <canvas id="map"></canvas>
+  <canvas id="bloom"></canvas>
+  <canvas id="art"></canvas>
+  <div id="vignette"></div>
+</div>
+<div id="ring" hidden></div>
+<div id="tip" hidden></div>
+<p id="artnote" hidden>Past this zoom the telescope has no more detail. The brightness and color come from the photograph. The fine points and spiral arms are generated, not observed.</p>
+
+<header id="top">
+  <h1>unvisited</h1>
+  <p>One galaxy at a time, picked at random from about 200 million in the Sloan Digital Sky Survey. Everything in the frame can be clicked. Keep zooming in for finer detail than the telescope recorded.</p>
+</header>
+
+<section id="panel" aria-live="polite">
+  <div id="name"></div>
+  <div id="facts"></div>
+  <div id="onward">
+    <button id="nearer" title="Up arrow">&uarr; closer to now</button>
+    <button id="farther" title="Down arrow">&darr; farther back</button>
+  </div>
+</section>
+
+<aside id="depthwrap" aria-label="Objects in this frame by how long ago their light left">
+  <canvas id="depth"></canvas>
+</aside>
+
+<nav id="controls">
+  <button id="another" title="Space">another galaxy</button>
+  <span class="zoom">
+    <button id="out" title="Zoom out (-)" aria-label="Zoom out">&minus;</button>
+    <button id="in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+  </span>
+  <button id="logbtn" title="L">visited <span id="count">0</span></button>
+  <button id="aboutbtn">about</button>
+</nav>
+
+<div id="status" hidden></div>
+
+<aside id="log" class="drawer" hidden>
+  <div class="drawerhead">
+    <h2>Places you have visited</h2>
+    <button class="close" data-close="log" aria-label="Close">close</button>
+  </div>
+  <p class="note">This list is stored in this browser only.</p>
+  <ol id="loglist"></ol>
+  <button id="clearlog" class="quiet">clear the list</button>
+</aside>
+
+<aside id="about" class="drawer" hidden>
+  <div class="drawerhead">
+    <h2>About</h2>
+    <button class="close" data-close="about" aria-label="Close">close</button>
+  </div>
+  <p>Each starting galaxy is drawn at random from the photometric catalog of the Sloan Digital Sky Survey (Data Release 18), which lists about 200 million galaxies. The picture is from the DESI Legacy Imaging Surveys, which photographed the same sky more deeply. That is why the frame often shows faint objects the catalog does not list.</p>
+  <p>The catalog also lists stars and, where a spectrum was taken, quasars. Anything it lists can be hovered and clicked. The survey calls an object a star when it appears as a point, so a few of the stars are distant objects that are too small to resolve.</p>
+  <p>The strip on the right places every catalogued object in the frame by how long ago its light left, from now at the top to the Big Bang at the bottom. Stars sit above the scale because they are inside our own galaxy. The strip can be hovered and clicked like the picture.</p>
+  <p>Nearly all of these galaxies were found and measured by software. Between 2007 and 2009, Galaxy Zoo volunteers classified about 900,000 of the brightest ones by eye. When the current galaxy is one of those, the page says how many people voted on it.</p>
+  <p>Distances come from redshift. Where the survey took a spectrum, the redshift is measured. Otherwise it is the survey's estimate from the galaxy's colors, which is less certain, and the range is shown. Light travel time and physical size are computed from the redshift with a flat cosmology (H0 = 67.7, matter density 0.31).</p>
+  <p>The pictures run out of detail at about a quarter of an arcsecond. Zooming in past that point, the page keeps adding finer detail that the telescope did not record. It takes the brightness and color of the photograph at each spot and splits that light into points: a few bright ones first, then more and fainter ones the further you zoom. The points are placed by a fixed rule tied to sky position, so the same place always looks the same. Objects the catalog lists as stars are kept as single sharp points. Galaxies the catalog measures as disks get spiral arms at the measured tilt and angle. None of this fine detail is observed. A note appears on screen whenever it is showing.</p>
+  <p>At the far end of the zoom, the page takes you to the nearest catalogued galaxy that is at least 300 million years farther back in the same direction, or to a random galaxy elsewhere when nothing farther is catalogued there.</p>
+  <p>The picture is shown with more contrast and a soft glow added. The colors are the survey's own.</p>
+  <p>Controls: click an object to go to it, drag to move across the sky, scroll or use + and - to zoom, up and down arrows to step through the frame by distance, space for another random galaxy. The address bar holds the coordinates, so any view can be linked.</p>
+  <p class="credits">Catalog: <a href="https://www.sdss.org/">SDSS</a> SkyServer. Images: <a href="https://www.legacysurvey.org/">DESI Legacy Imaging Surveys</a>. Classifications: <a href="https://www.zooniverse.org/projects/zookeeper/galaxy-zoo/">Galaxy Zoo</a>.</p>
+</aside>
+
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
