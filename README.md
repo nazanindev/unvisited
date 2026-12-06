@@ -2,6 +2,10 @@
 
 Live at https://nazanindev.github.io/unvisited/
 
+[![The page zoomed out on the Hercules galaxy cluster](screenshot.jpg)](https://nazanindev.github.io/unvisited/#241.2900,17.7300,11.2)
+
+Zoomed out on the Hercules galaxy cluster. The strip on the right places each catalogued object in the frame by how long ago its light left.
+
 One galaxy at a time, picked at random from the Sloan Digital Sky Survey catalog and shown in DESI Legacy Imaging Surveys pictures. Click any other galaxy in the frame to go to it. Stars and quasars can be clicked too. Drag to move across the sky, scroll to zoom, press space for another random galaxy.
 
 It is a static page with no build step and no backend. The browser talks to two public services directly:
